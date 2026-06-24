@@ -1,0 +1,106 @@
+<html>
+<head>
+<title>AlertasView.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+AlertasView.java</font>
+</center></td></tr></table>
+<pre><span class="s0">// src/main/java/com/contaminacion/views/AlertasView.java</span>
+<span class="s2">package </span><span class="s1">com</span><span class="s3">.</span><span class="s1">example</span><span class="s3">.</span><span class="s1">views</span><span class="s3">;</span>
+
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">example</span><span class="s3">.</span><span class="s1">model</span><span class="s3">.</span><span class="s1">Zona</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">example</span><span class="s3">.</span><span class="s1">service</span><span class="s3">.</span><span class="s1">ZonaService</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">vaadin</span><span class="s3">.</span><span class="s1">flow</span><span class="s3">.</span><span class="s1">component</span><span class="s3">.</span><span class="s1">button</span><span class="s3">.</span><span class="s1">Button</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">vaadin</span><span class="s3">.</span><span class="s1">flow</span><span class="s3">.</span><span class="s1">component</span><span class="s3">.</span><span class="s1">grid</span><span class="s3">.</span><span class="s1">Grid</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">vaadin</span><span class="s3">.</span><span class="s1">flow</span><span class="s3">.</span><span class="s1">component</span><span class="s3">.</span><span class="s1">html</span><span class="s3">.</span><span class="s1">H1</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">vaadin</span><span class="s3">.</span><span class="s1">flow</span><span class="s3">.</span><span class="s1">component</span><span class="s3">.</span><span class="s1">html</span><span class="s3">.</span><span class="s1">Span</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">vaadin</span><span class="s3">.</span><span class="s1">flow</span><span class="s3">.</span><span class="s1">component</span><span class="s3">.</span><span class="s1">notification</span><span class="s3">.</span><span class="s1">Notification</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">vaadin</span><span class="s3">.</span><span class="s1">flow</span><span class="s3">.</span><span class="s1">component</span><span class="s3">.</span><span class="s1">orderedlayout</span><span class="s3">.</span><span class="s1">VerticalLayout</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">vaadin</span><span class="s3">.</span><span class="s1">flow</span><span class="s3">.</span><span class="s1">router</span><span class="s3">.</span><span class="s1">PageTitle</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">com</span><span class="s3">.</span><span class="s1">vaadin</span><span class="s3">.</span><span class="s1">flow</span><span class="s3">.</span><span class="s1">router</span><span class="s3">.</span><span class="s1">Route</span><span class="s3">;</span>
+
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">List</span><span class="s3">;</span>
+
+<span class="s1">@Route</span><span class="s3">(</span><span class="s1">value </span><span class="s3">= </span><span class="s4">&quot;alertas&quot;</span><span class="s3">, </span><span class="s1">layout </span><span class="s3">= </span><span class="s1">MainLayout</span><span class="s3">.</span><span class="s2">class</span><span class="s3">)</span>
+<span class="s1">@PageTitle</span><span class="s3">(</span><span class="s4">&quot;Alertas y Recomendaciones&quot;</span><span class="s3">)</span>
+<span class="s2">public class </span><span class="s1">AlertasView </span><span class="s2">extends </span><span class="s1">VerticalLayout </span><span class="s3">{</span>
+
+    <span class="s2">private final </span><span class="s1">ZonaService zonaService</span><span class="s3">;</span>
+    <span class="s2">private </span><span class="s1">Grid</span><span class="s3">&lt;</span><span class="s1">Zona</span><span class="s3">&gt; </span><span class="s1">grid</span><span class="s3">;</span>
+
+    <span class="s2">public </span><span class="s1">AlertasView</span><span class="s3">(</span><span class="s1">ZonaService zonaService</span><span class="s3">) {</span>
+        <span class="s2">this</span><span class="s3">.</span><span class="s1">zonaService </span><span class="s3">= </span><span class="s1">zonaService</span><span class="s3">;</span>
+        <span class="s1">setSizeFull</span><span class="s3">();</span>
+        <span class="s1">setPadding</span><span class="s3">(</span><span class="s2">true</span><span class="s3">);</span>
+
+        <span class="s1">H1 titulo </span><span class="s3">= </span><span class="s2">new </span><span class="s1">H1</span><span class="s3">(</span><span class="s4">&quot;🚨 Alertas y Recomendaciones de Mitigación&quot;</span><span class="s3">);</span>
+        <span class="s1">Button btnRefrescar </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;🔄 Refrescar Alertas&quot;</span><span class="s3">, </span><span class="s1">e -&gt; cargarDatos</span><span class="s3">());</span>
+
+        <span class="s1">configurarGrid</span><span class="s3">();</span>
+
+        <span class="s1">add</span><span class="s3">(</span><span class="s1">titulo</span><span class="s3">, </span><span class="s1">btnRefrescar</span><span class="s3">, </span><span class="s1">grid</span><span class="s3">);</span>
+        <span class="s1">cargarDatos</span><span class="s3">();</span>
+    <span class="s3">}</span>
+
+    <span class="s2">private void </span><span class="s1">configurarGrid</span><span class="s3">() {</span>
+        <span class="s1">grid </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Grid</span><span class="s3">&lt;&gt;(</span><span class="s1">Zona</span><span class="s3">.</span><span class="s2">class</span><span class="s3">, </span><span class="s2">false</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">addColumn</span><span class="s3">(</span><span class="s1">Zona::getNombre</span><span class="s3">).</span><span class="s1">setHeader</span><span class="s3">(</span><span class="s4">&quot;Zona&quot;</span><span class="s3">).</span><span class="s1">setAutoWidth</span><span class="s3">(</span><span class="s2">true</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">addColumn</span><span class="s3">(</span><span class="s1">z -&gt; z</span><span class="s3">.</span><span class="s1">getContaminantesActuales</span><span class="s3">().</span><span class="s1">getPm25</span><span class="s3">())</span>
+                <span class="s3">.</span><span class="s1">setHeader</span><span class="s3">(</span><span class="s4">&quot;PM2.5&quot;</span><span class="s3">)</span>
+                <span class="s3">.</span><span class="s1">setWidth</span><span class="s3">(</span><span class="s4">&quot;100px&quot;</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">addColumn</span><span class="s3">(</span><span class="s1">z -&gt; z</span><span class="s3">.</span><span class="s1">getContaminantesActuales</span><span class="s3">().</span><span class="s1">getNo2</span><span class="s3">())</span>
+                <span class="s3">.</span><span class="s1">setHeader</span><span class="s3">(</span><span class="s4">&quot;NO2&quot;</span><span class="s3">)</span>
+                <span class="s3">.</span><span class="s1">setWidth</span><span class="s3">(</span><span class="s4">&quot;100px&quot;</span><span class="s3">);</span>
+
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">addComponentColumn</span><span class="s3">(</span><span class="s1">zona -&gt; </span><span class="s3">{</span>
+            <span class="s1">String nivel </span><span class="s3">= </span><span class="s1">zona</span><span class="s3">.</span><span class="s1">getPrediccion</span><span class="s3">() != </span><span class="s2">null </span><span class="s3">?</span>
+                    <span class="s1">zona</span><span class="s3">.</span><span class="s1">getPrediccion</span><span class="s3">().</span><span class="s1">getNivelAlerta</span><span class="s3">() : </span><span class="s4">&quot;SIN DATOS&quot;</span><span class="s3">;</span>
+            <span class="s1">Span badge </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Span</span><span class="s3">(</span><span class="s1">nivel</span><span class="s3">);</span>
+            <span class="s1">badge</span><span class="s3">.</span><span class="s1">getElement</span><span class="s3">().</span><span class="s1">getThemeList</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s4">&quot;badge&quot;</span><span class="s3">);</span>
+            <span class="s2">switch </span><span class="s3">(</span><span class="s1">nivel</span><span class="s3">) {</span>
+                <span class="s2">case </span><span class="s4">&quot;CRITICO&quot;</span><span class="s3">: </span><span class="s1">badge</span><span class="s3">.</span><span class="s1">getElement</span><span class="s3">().</span><span class="s1">getThemeList</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s4">&quot;badge error&quot;</span><span class="s3">); </span><span class="s2">break</span><span class="s3">;</span>
+                <span class="s2">case </span><span class="s4">&quot;ROJO&quot;</span><span class="s3">: </span><span class="s1">badge</span><span class="s3">.</span><span class="s1">getElement</span><span class="s3">().</span><span class="s1">getThemeList</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s4">&quot;badge error&quot;</span><span class="s3">); </span><span class="s2">break</span><span class="s3">;</span>
+                <span class="s2">case </span><span class="s4">&quot;AMARILLO&quot;</span><span class="s3">: </span><span class="s1">badge</span><span class="s3">.</span><span class="s1">getElement</span><span class="s3">().</span><span class="s1">getThemeList</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s4">&quot;badge contrast&quot;</span><span class="s3">); </span><span class="s2">break</span><span class="s3">;</span>
+                <span class="s2">case </span><span class="s4">&quot;VERDE&quot;</span><span class="s3">: </span><span class="s1">badge</span><span class="s3">.</span><span class="s1">getElement</span><span class="s3">().</span><span class="s1">getThemeList</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s4">&quot;badge success&quot;</span><span class="s3">); </span><span class="s2">break</span><span class="s3">;</span>
+            <span class="s3">}</span>
+            <span class="s2">return </span><span class="s1">badge</span><span class="s3">;</span>
+        <span class="s3">}).</span><span class="s1">setHeader</span><span class="s3">(</span><span class="s4">&quot;Alerta&quot;</span><span class="s3">).</span><span class="s1">setWidth</span><span class="s3">(</span><span class="s4">&quot;120px&quot;</span><span class="s3">);</span>
+
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">addColumn</span><span class="s3">(</span><span class="s1">zona -&gt; </span><span class="s3">{</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">zona</span><span class="s3">.</span><span class="s1">getPrediccion</span><span class="s3">() != </span><span class="s2">null </span><span class="s3">&amp;&amp;</span>
+                    <span class="s1">zona</span><span class="s3">.</span><span class="s1">getPrediccion</span><span class="s3">().</span><span class="s1">getRecomendaciones</span><span class="s3">() != </span><span class="s2">null</span><span class="s3">) {</span>
+                <span class="s2">return </span><span class="s1">String</span><span class="s3">.</span><span class="s1">join</span><span class="s3">(</span><span class="s4">&quot; | &quot;</span><span class="s3">, </span><span class="s1">zona</span><span class="s3">.</span><span class="s1">getPrediccion</span><span class="s3">().</span><span class="s1">getRecomendaciones</span><span class="s3">());</span>
+            <span class="s3">}</span>
+            <span class="s2">return </span><span class="s4">&quot;Sin recomendaciones&quot;</span><span class="s3">;</span>
+        <span class="s3">}).</span><span class="s1">setHeader</span><span class="s3">(</span><span class="s4">&quot;Recomendaciones&quot;</span><span class="s3">).</span><span class="s1">setAutoWidth</span><span class="s3">(</span><span class="s2">true</span><span class="s3">);</span>
+
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setSizeFull</span><span class="s3">();</span>
+    <span class="s3">}</span>
+
+    <span class="s2">private void </span><span class="s1">cargarDatos</span><span class="s3">() {</span>
+        <span class="s2">try </span><span class="s3">{</span>
+            <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Zona</span><span class="s3">&gt; </span><span class="s1">zonas </span><span class="s3">= </span><span class="s1">zonaService</span><span class="s3">.</span><span class="s1">listarTodas</span><span class="s3">();</span>
+            <span class="s1">grid</span><span class="s3">.</span><span class="s1">setItems</span><span class="s3">(</span><span class="s1">zonas</span><span class="s3">);</span>
+            <span class="s1">Notification</span><span class="s3">.</span><span class="s1">show</span><span class="s3">(</span><span class="s4">&quot;✅ Alertas actualizadas&quot;</span><span class="s3">, </span><span class="s5">3000</span><span class="s3">,</span>
+                    <span class="s1">Notification</span><span class="s3">.</span><span class="s1">Position</span><span class="s3">.</span><span class="s1">MIDDLE</span><span class="s3">);</span>
+        <span class="s3">} </span><span class="s2">catch </span><span class="s3">(</span><span class="s1">Exception e</span><span class="s3">) {</span>
+            <span class="s1">Notification</span><span class="s3">.</span><span class="s1">show</span><span class="s3">(</span><span class="s4">&quot;❌ Error: &quot; </span><span class="s3">+ </span><span class="s1">e</span><span class="s3">.</span><span class="s1">getMessage</span><span class="s3">(), </span><span class="s5">5000</span><span class="s3">,</span>
+                    <span class="s1">Notification</span><span class="s3">.</span><span class="s1">Position</span><span class="s3">.</span><span class="s1">MIDDLE</span><span class="s3">);</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+<span class="s3">}</span>
+</pre>
+</body>
+</html>
